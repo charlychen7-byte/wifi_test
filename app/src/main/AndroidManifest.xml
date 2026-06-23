@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Read WiFi state, scan results and connection info. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Required on Android 10+ to read scan results AND the connected SSID/BSSID.
+         Location services master toggle must also be ON at runtime. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- Declared for completeness / forward compatibility (API 33+). Do NOT add
+         android:usesPermissionFlags="neverForLocation" because we DO derive
+         location-gated data (scan results / SSID). -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="false"
+        android:label="WiFi Automation Test"
+        android:supportsRtl="true">
+        <!-- No Activity required: every action is driven through the system
+             Settings UI via UIAutomator, and all reads go through framework APIs. -->
+    </application>
+
+</manifest>

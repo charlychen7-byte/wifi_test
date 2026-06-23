@@ -1,0 +1,52 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.elo.wifitest'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.elo.wifitest'
+        minSdk 30
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // NOTE: Tests run in a single instrumentation process (no Orchestrator /
+    // clearPackageData) so the TestReporter singleton can aggregate every test
+    // into ONE JSON/HTML report. clearPackageData would wipe the report dir
+    // between tests. Isolation is achieved via forget-before-connect in
+    // BaseWifiTest instead.
+
+    buildTypes {
+        debug {
+            // Keep debuggable; production QA installs the debug-signed test build.
+        }
+    }
+}
+
+dependencies {
+    // The report library is bundled into the host APK so it is available at runtime.
+    implementation libs.gson
+
+    androidTestImplementation libs.androidx.test.core
+    androidTestImplementation libs.androidx.test.runner
+    androidTestImplementation libs.androidx.test.rules
+    androidTestImplementation libs.androidx.ext.junit
+    androidTestImplementation libs.androidx.uiautomator
+    androidTestImplementation libs.junit4
+    androidTestImplementation libs.truth
+}

@@ -1,0 +1,4 @@
+// Root build file. Plugin versions are declared here and applied in module scripts.
+plugins {
+    id 'com.android.application' version '8.7.0' apply false
+}

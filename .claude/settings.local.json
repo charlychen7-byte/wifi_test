@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import sys,json; r=json.load\\(sys.stdin\\); print\\('device:',r['device']\\); print\\('android:',r['androidVersion'],'sdk',r['sdkInt']\\); print\\('total/pass/fail/skip:',r['total'],r['passed'],r['failed'],r['skipped']\\); print\\('cases:',len\\(r['cases']\\)\\); [print\\(' ',c['testClass'].split\\('.'\\)[-1]+'#'+c['testMethod'],'->',c['outcome']\\) for c in r['cases'][:6]]\")"
+    ]
+  }
+}
